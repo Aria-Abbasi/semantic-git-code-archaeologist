@@ -1,0 +1,35 @@
+# Environment and secrets
+.env
+.env.local
+.env.*.local
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+coverage.xml
+htmlcov/
+build/
+dist/
+*.db
+*.sqlite
+*.sqlite3
+
+# Node
+node_modules/
+web/node_modules/
+web/dist/
+web/coverage/
+.next/
+
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
+*.swp

@@ -1,0 +1,61 @@
+[project]
+name = "semantic-git-code-archaeologist"
+version = "1.0.0"
+description = "AST and commit-graph forensics for Python function origin, ownership, and risk"
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+authors = [
+  { name = "Aria Abbasi", email = "89128045+Aria-Abbasi@users.noreply.github.com" },
+]
+keywords = ["git", "ast", "code-archaeology", "static-analysis", "risk"]
+classifiers = [
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3 :: Only",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Software Development :: Version Control :: Git",
+]
+dependencies = [
+  "fastapi>=0.110,<1.0",
+  "uvicorn>=0.27,<1.0",
+  "pydantic>=2.6,<3.0",
+  "typer>=0.12,<1.0",
+  "rich>=13.7,<15.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "httpx>=0.27,<1.0",
+  "pytest>=8.0,<9.0",
+  "pytest-asyncio>=0.23,<1.0",
+  "ruff>=0.6,<1.0",
+]
+
+[project.scripts]
+archaeologist = "cli:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["archaeologist", "server"]
+py-modules = ["cli"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+addopts = "-q --strict-markers --import-mode=importlib"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+exclude = [".venv", "node_modules", "web/node_modules", "web/dist"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["B008", "UP007"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["B011"]
