@@ -29,6 +29,7 @@ from .risk_metrics import (
     cyclomatic_complexity,
     risk_score,
 )
+from .store import AnalysisStore
 
 __version__ = "1.0.0"
 
@@ -36,6 +37,7 @@ __all__ = [
     "AnalysisFailed",
     "AnalysisNotFound",
     "AnalysisResult",
+    "AnalysisStore",
     "ArchaeologistError",
     "AuthorConcentration",
     "AuthorShare",
